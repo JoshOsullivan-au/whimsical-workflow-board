@@ -1,0 +1,71 @@
+{
+  "skill_name": "whimsical-workflow-board",
+  "evals": [
+    {
+      "id": 1,
+      "set": "dev (tuned on: the skill was built from this case)",
+      "prompt": "Create an automation whimsical diagram. Trigger: Google Calendar/Meet finishes. Name - \"Weekly: all things tools, workflows, training\". Action: Create a Folder \"[date: dd-mm-yy] {1-3 word Topic from summary extract}\" > Copy the Google Meet MP4 video + Google Doc Transcript + Google Doc Summary to the AI Team Training Drive folder > Send a Message in Slack #ai-team-training: \"@channel Todays training Folder \"[dd-mm-yy] {Topic}\" has been added by Josh\" (hyperlink the whole message to the new folder).",
+      "expected_output": "One Whimsical board in the house style with every step from the brief.",
+      "files": [],
+      "assertions": [
+        "build_ops.py exited 0 before the edit call",
+        "The final snapshot shows no token split across lines (placeholders, #channels, bracket groups, hyphenated words)",
+        "The final snapshot shows no clipped text, no overlapping objects and no leftover objects",
+        "Every shape's colour, fill and shape type match its role in references/style-key.md",
+        "Every step in the brief appears on the board",
+        "Every step not in the brief is named as an addition in the report",
+        "The report gives the board link"
+      ]
+    },
+    {
+      "id": 2,
+      "set": "held-out",
+      "prompt": "Draw the Stack Updater daily run as a Whimsical workflow. The n8n workflows are in ./n8n/ (stack-updater-daily-run.json and stack-updater-results-to-slack.json).",
+      "expected_output": "One board that follows the real node order of the two n8n workflows, in the house style.",
+      "files": [],
+      "assertions": [
+        "build_ops.py exited 0 before the edit call",
+        "The final snapshot shows no token split across lines",
+        "The final snapshot shows no clipped text, no overlapping objects and no leftover objects",
+        "Every shape's colour, fill and shape type match its role in references/style-key.md",
+        "Every trigger, branch and output in the two n8n JSON files appears on the board",
+        "Every step not in the n8n files is named as an addition in the report",
+        "The report gives the board link"
+      ]
+    },
+    {
+      "id": 3,
+      "set": "held-out",
+      "prompt": "Whimsical diagram please: a website form lead comes in, we enrich it and score it. Hot leads become a deal in Twenty CRM and a post in #sales. Everything else goes into the nurture Google Sheet.",
+      "expected_output": "One board with a decision on the score, a yes path to CRM and Slack, and a no path to the sheet.",
+      "files": [],
+      "assertions": [
+        "build_ops.py exited 0 before the edit call",
+        "The final snapshot shows no token split across lines",
+        "The final snapshot shows no clipped text, no overlapping objects and no leftover objects",
+        "Every shape's colour, fill and shape type match its role in references/style-key.md",
+        "The score decision is a diamond with a green yes connector and a red no connector",
+        "Every step in the brief appears on the board",
+        "Every step not in the brief is named as an addition in the report",
+        "The report gives the board link"
+      ]
+    },
+    {
+      "id": 4,
+      "set": "held-out",
+      "prompt": "Map this in Whimsical: supplier invoice email lands in Gmail, we pull the invoice fields out of the PDF, Josh approves it, then it goes into Xero as a bill and the PDF is filed in Drive under Finance/Invoices/2026. If Josh rejects it, the supplier gets an email back.",
+      "expected_output": "One board with an approval gate, the Xero and Drive steps on approval, and the reply email on rejection.",
+      "files": [],
+      "assertions": [
+        "build_ops.py exited 0 before the edit call",
+        "The final snapshot shows no token split across lines, including the folder path",
+        "The final snapshot shows no clipped text, no overlapping objects and no leftover objects",
+        "Every shape's colour, fill and shape type match its role in references/style-key.md",
+        "The approval is an approval-role diamond with a green yes connector and a red no connector",
+        "Every step in the brief appears on the board",
+        "Every step not in the brief is named as an addition in the report",
+        "The report gives the board link"
+      ]
+    }
+  ]
+}

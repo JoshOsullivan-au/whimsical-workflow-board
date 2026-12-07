@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {"id": "trg", "role": "start", "label": "Google Meet Ends", "col": 0, "row": 0},
+    {"id": "dec", "role": "decision", "label": "Training event?", "col": 1, "row": 0},
+    {"id": "ign", "role": "discard", "label": "Ignore event", "col": 1, "row": 2},
+    {"id": "top", "role": "analysis", "label": "Extract topic (1-3 words)", "col": 2, "row": 0},
+    {"id": "sum", "role": "data", "label": "Google Doc Summary", "col": 2, "row": 2},
+    {"id": "fld", "role": "step", "label": "Create folder [dd-mm-yy] {Topic}", "col": 3, "row": 0},
+    {"id": "par", "role": "data", "label": "AI Team Training (Google Drive)", "col": 3, "row": 2},
+    {"id": "mp4", "role": "fanout", "label": "Copy Meet Recording (MP4)", "col": 4, "row": -1},
+    {"id": "trn", "role": "fanout", "label": "Copy Transcript (Google Doc)", "col": 4, "row": 0},
+    {"id": "smc", "role": "fanout", "label": "Copy Summary (Google Doc)", "col": 4, "row": 1},
+    {"id": "slk", "role": "output", "label": "Post to Slack #ai-team-training", "col": 5, "row": 0}
+  ],
+  "edges": [
+    {"from": "trg", "to": "dec"},
+    {"from": "dec", "to": "top", "kind": "yes"},
+    {"from": "dec", "to": "ign", "kind": "no"},
+    {"from": "sum", "to": "top"},
+    {"from": "top", "to": "fld", "label": "Topic"},
+    {"from": "fld", "to": "par", "label": "Inside"},
+    {"from": "fld", "to": "mp4"},
+    {"from": "fld", "to": "trn"},
+    {"from": "fld", "to": "smc"},
+    {"from": "mp4", "to": "slk", "kind": "join"},
+    {"from": "trn", "to": "slk", "kind": "join"},
+    {"from": "smc", "to": "slk", "kind": "join"}
+  ],
+  "captions": [
+    {"node": "trg", "side": "above", "width": 312, "text": "Event: \"Weekly: all things tools, workflows, training\""},
+    {"node": "slk", "side": "below", "text": "\"@channel Todays training Folder\n\"[dd-mm-yy] {Topic}\"\nhas been added by Josh\"\nWhole message links to the new folder"}
+  ]
+}

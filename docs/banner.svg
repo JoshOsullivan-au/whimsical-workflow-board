@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+  <g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+    <text x="64" y="118" font-size="52" font-weight="800" fill="#1e293b">Whimsical Workflow Board</text>
+    <text x="64" y="166" font-size="24" fill="#475569">Tell Claude how your work flows.</text>
+    <text x="64" y="200" font-size="24" fill="#475569">Get a clean, colour-coded map in Whimsical.</text>
+    <!-- mini flow -->
+    <g transform="translate(64,236)">
+      <rect x="0" y="16" width="150" height="56" rx="8" fill="#334155"/>
+      <text x="75" y="50" font-size="15" font-weight="600" fill="#fff" text-anchor="middle">Something starts</text>
+      <path d="M150,44 H200" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+      <polygon points="270,0 340,44 270,88 200,44" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+      <text x="270" y="49" font-size="15" font-weight="600" fill="#334155" text-anchor="middle">Check?</text>
+      <path d="M340,44 H390" stroke="#16a34a" stroke-width="2.5" marker-end="url(#g)"/>
+      <polygon points="410,16 560,16 540,72 390,72" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+      <text x="475" y="50" font-size="15" font-weight="600" fill="#1e3a8a" text-anchor="middle">Read the data</text>
+      <path d="M560,44 H610" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+      <rect x="610" y="16" width="150" height="56" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+      <text x="685" y="50" font-size="15" font-weight="600" fill="#312e81" text-anchor="middle">Do the work</text>
+      <path d="M760,44 H810" stroke="#16a34a" stroke-width="2.5" marker-end="url(#g)"/>
+      <rect x="810" y="16" width="150" height="56" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="885" y="50" font-size="15" font-weight="600" fill="#14532d" text-anchor="middle">Share the result</text>
+    </g>
+  </g>
+  <g transform="translate(1040,70)">
+    <circle cx="48" cy="48" r="48" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+    <path d="M24,58 L40,42 L54,54 L72,34" fill="none" stroke="#4f46e5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="72" cy="34" r="6" fill="#16a34a"/>
+  </g>
+</svg>
