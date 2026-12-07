@@ -16,7 +16,7 @@ in pill shapes and wraps labels in the middle of tokens such as `[dd-mm-yy]` or 
   Read it before you write a spec.
 - `references/label-rules.md`: how labels and captions break across lines. Read it when a label is
   longer than about 20 characters or holds a placeholder, channel, bracket or quoted name.
-- `scripts/build_ops.py`: spec in, Whimsical `edit` operations out. Run `--help` for the spec format.
+- `scripts/build_ops.py`: spec in, Whimsical `edit_board` operations out. Run `--help` for the spec format.
 - `assets/example-spec.json`: a complete spec (Google Meet to Drive to Slack) to copy from.
 
 ## Process
@@ -45,9 +45,10 @@ in pill shapes and wraps labels in the middle of tokens such as `[dd-mm-yy]` or 
    lines than the shape holds, or two objects overlap. Fix the spec (shorter label, wider node via
    `width`, a manual `\n`, another row) and run it again. Do not hand-edit coordinates in the output.
 
-4. **Board.** Load the Whimsical tools in one ToolSearch call (`create_file`, `edit`, `fetch`).
-   Make the board with `create_file(type: "board")`. Use `parent_id` when the person names a folder
-   or team space. Then send the whole `operations` array from the output in one `edit` call.
+4. **Board.** Load the Whimsical tools in one ToolSearch call (`create_resource`, `edit_board`,
+   `fetch`). Make the board with `create_resource(resource_type: "board", title: ...)`. Use
+   `parent_id` when the person names a folder or team space. Then send the whole `operations` array
+   from the output in one `edit_board(board_id, operations)` call.
 
 5. **Check.** `fetch(id, image: true)` and look for: text clipped by a shape, a token split across
    lines, objects that overlap, a connector that ends in empty space, leftover objects. Fix and fetch
@@ -70,10 +71,10 @@ rule to `references/label-rules.md` or `references/style-key.md`.
 ## Traps seen in practice
 
 - `add_board_content` flowcharts use auto-layout and their own sizes. They cannot match the house
-  style. Use `edit` with the script's explicit coordinates.
+  style. Use `edit_board` with the script's explicit coordinates.
 - A long back-edge (for example "message links to folder") cuts across a fan-out. Write it as a
   caption instead.
-- Whimsical groups shapes built with `edit` into an inferred flowchart. The board works as normal,
+- Whimsical groups shapes built with `edit_board` into an inferred flowchart. The board works as normal,
   but a later rebuild must still delete each member by its own ID, and a detailed fetch may report
   a caption "overlapping" that invisible group box. Trust the snapshot for overlaps.
 - Whimsical has no Google or Slack app icons. Show the app through the role colour and the label.
