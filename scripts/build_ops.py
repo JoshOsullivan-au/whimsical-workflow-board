@@ -86,11 +86,13 @@ ROLES: dict[str, Role] = {
     "analysis": Role("parallelogram", "blue", "outline", 192, 96),
     "research": Role("trapezoid", "blue", "outline", 192, 96),
     "idea": Role("cloud", "blue", "fill", 192, 96),
+    "brainstorm": Role("cloud", "blue", "outline", 192, 96),
     "data": Role("cylinder", "yellow", "outline", 192, 96),
     "record": Role("cylinder", "red", "outline", 192, 96),
     "fanout": Role("rect", "whimsy-blue", "fill", 192, 96),
     "input": Role("rect", "green", "fill", 192, 96),
     "output": Role("rect", "green", "fill", 192, 96),
+    "status": Role("rect", "green", "dashes", 192, 96),
     "review": Role("rect", "yellow", "outline", 192, 96),
     "discard": Role("rect", "light-gray", "dashes", 192, 96),
     "stop": Role("pill", "red", "fill", 192, 96),
@@ -116,6 +118,8 @@ EDGE_KINDS: dict[str, dict[str, str]] = {
     "stop": {"color": "red", "text_color": "red"},
     "revise": {"color": "orange", "text_color": "orange"},
     "loop": {"color": "light-gray", "deco": "dashes"},
+    "feedback": {"color": "green", "deco": "dashes"},
+    "context": {"color": "silver", "deco": "dashes"},
 }
 
 SLANTED_SHAPES = {"parallelogram", "trapezoid"}
@@ -408,6 +412,7 @@ def edge_operation(raw: dict[str, Any], nodes: dict[str, Node], errors: list[str
         "from_id": source.node_id,
         "to_id": target.node_id,
         "connector_type": "elbow",
+        "hops": "gap",
         "to_endpoint": "arrow",
         "from_rel": from_rel,
         "to_rel": to_rel,
@@ -420,7 +425,7 @@ def edge_operation(raw: dict[str, Any], nodes: dict[str, Node], errors: list[str
     label = str(raw.get("label", style.get("text", "")))
     if label:
         operation["text"] = label
-        if kind in {"normal", "loop"}:
+        if kind in {"normal", "loop", "feedback", "context"}:
             operation["bg_deco"] = "white"
     return operation
 

@@ -45,7 +45,8 @@ in pill shapes and wraps labels in the middle of tokens such as `[dd-mm-yy]` or 
    lines than the shape holds, or two objects overlap. Fix the spec (shorter label, wider node via
    `width`, a manual `\n`, another row) and run it again. Do not hand-edit coordinates in the output.
 
-4. **Board.** Load the Whimsical tools in one ToolSearch call (`create_resource`, `edit_board`,
+4. **Board.** If the person gives a Whimsical link, `fetch` it first: a folder link means a new
+   board inside that folder (`parent_id`), a board link means rebuild that board. Load the Whimsical tools in one ToolSearch call (`create_resource`, `edit_board`,
    `fetch`). Make the board with `create_resource(resource_type: "board", title: ...)`. Use
    `parent_id` when the person names a folder or team space. Then send the whole `operations` array
    from the output in one `edit_board(board_id, operations)` call.
@@ -69,6 +70,9 @@ Hand edits show the house style better than any rule here. Report each differenc
 rule to `references/label-rules.md` or `references/style-key.md`.
 
 ## Traps seen in practice
+
+- No groups, frames, titles, legends or tables on the board. Josh rejected a board with them as
+  substandard. A schema goes in a `data` node or a caption.
 
 - `add_board_content` flowcharts use auto-layout and their own sizes. They cannot match the house
   style. Use `edit_board` with the script's explicit coordinates.
